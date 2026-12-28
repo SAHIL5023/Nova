@@ -1,0 +1,248 @@
+# 50 evaluation utterances for Nova tool-selection & argument accuracy
+- id: 1
+  utterance: "Open Notepad"
+  expected_tool: "launch_app"
+  expected_args:
+    app_name: {icontains: "notepad"}
+- id: 2
+  utterance: "Launch Calculator"
+  expected_tool: "launch_app"
+  expected_args:
+    app_name: {icontains: "calc"}
+- id: 3
+  utterance: "List all open windows"
+  expected_tool: "list_windows"
+  expected_args: {}
+- id: 4
+  utterance: "Switch focus to the Chrome window"
+  expected_tool: "focus_window"
+  expected_args:
+    query: {icontains: "chrome"}
+- id: 5
+  utterance: "Close the Paint window"
+  expected_tool: "close_window"
+  expected_args:
+    query: {icontains: "paint"}
+- id: 6
+  utterance: "List files in my Documents folder"
+  expected_tool: "list_files"
+  expected_args:
+    path: {icontains: "documents"}
+- id: 7
+  utterance: "Show what is inside Downloads"
+  expected_tool: "list_files"
+  expected_args:
+    path: {icontains: "downloads"}
+- id: 8
+  utterance: "Find files named budget on my Desktop"
+  expected_tool: "search_files"
+  expected_args:
+    query: {icontains: "budget"}
+- id: 9
+  utterance: "Search inside my Documents files for the word invoice"
+  expected_tool: "search_files"
+  expected_args:
+    query: {icontains: "invoice"}
+    content_search: true
+- id: 10
+  utterance: "Read the file Desktop/todo.txt"
+  expected_tool: "read_file"
+  expected_args:
+    path: {icontains: "todo.txt"}
+- id: 11
+  utterance: "Open Downloads/report.pdf"
+  expected_tool: "open_file"
+  expected_args:
+    path: {icontains: "report.pdf"}
+- id: 12
+  utterance: "Create a file Documents/hello.txt with text Hello world"
+  expected_tool: "write_file"
+  expected_args:
+    path: {icontains: "hello.txt"}
+    content: {icontains: "hello world"}
+- id: 13
+  utterance: "Append Buy milk to Documents/shopping.txt"
+  expected_tool: "write_file"
+  expected_args:
+    path: {icontains: "shopping.txt"}
+    content: {icontains: "buy milk"}
+    append: true
+- id: 14
+  utterance: "Delete Documents/old_draft.txt"
+  expected_tool: "delete_file"
+  expected_args:
+    path: {icontains: "old_draft.txt"}
+- id: 15
+  utterance: "What is my current speaker volume?"
+  expected_tool: "get_volume"
+  expected_args: {}
+- id: 16
+  utterance: "Set the volume to 40 percent"
+  expected_tool: "set_volume"
+  expected_args:
+    percent: 40
+- id: 17
+  utterance: "Mute the audio"
+  expected_tool: "set_volume"
+  expected_args:
+    mute: true
+- id: 18
+  utterance: "Unmute the speaker"
+  expected_tool: "set_volume"
+  expected_args:
+    mute: false
+- id: 19
+  utterance: "What is my screen brightness right now?"
+  expected_tool: "get_brightness"
+  expected_args: {}
+- id: 20
+  utterance: "Set screen brightness to 75 percent"
+  expected_tool: "set_brightness"
+  expected_args:
+    percent: 75
+- id: 21
+  utterance: "Check my battery level"
+  expected_tool: "get_battery"
+  expected_args: {}
+- id: 22
+  utterance: "Lock my PC screen"
+  expected_tool: "lock_workstation"
+  expected_args: {}
+- id: 23
+  utterance: "Put this computer to sleep"
+  expected_tool: "sleep_workstation"
+  expected_args: {}
+- id: 24
+  utterance: "Turn off Wi-Fi"
+  expected_tool: "set_wifi"
+  expected_args:
+    enabled: false
+- id: 25
+  utterance: "Turn on Wi-Fi"
+  expected_tool: "set_wifi"
+  expected_args:
+    enabled: true
+- id: 26
+  utterance: "Disable Bluetooth"
+  expected_tool: "set_bluetooth"
+  expected_args:
+    enabled: false
+- id: 27
+  utterance: "Enable Bluetooth"
+  expected_tool: "set_bluetooth"
+  expected_args:
+    enabled: true
+- id: 28
+  utterance: "What is on my clipboard?"
+  expected_tool: "clipboard_read"
+  expected_args: {}
+- id: 29
+  utterance: "Copy meeting at 3pm to my clipboard"
+  expected_tool: "clipboard_write"
+  expected_args:
+    text: {icontains: "meeting at 3pm"}
+- id: 30
+  utterance: "Show the top running processes using PowerShell"
+  expected_tool: "run_allowed_shell"
+  expected_args:
+    command_id: "list_processes"
+- id: 31
+  utterance: "Check disk free space across drives"
+  expected_tool: "run_allowed_shell"
+  expected_args:
+    command_id: "disk_usage"
+- id: 32
+  utterance: "Check the status of the Spooler Windows service"
+  expected_tool: "run_allowed_shell"
+  expected_args:
+    command_id: "list_services"
+    args:
+      Name: {icontains: "spooler"}
+- id: 33
+  utterance: "Show my network adapters"
+  expected_tool: "run_allowed_shell"
+  expected_args:
+    command_id: "network_adapters"
+- id: 34
+  utterance: "Flush the DNS cache"
+  expected_tool: "run_allowed_shell"
+  expected_args:
+    command_id: "flush_dns"
+- id: 35
+  utterance: "Schedule a calendar event called Team Sync at 2026-12-10 14:00"
+  expected_tool: "add_event"
+  expected_args:
+    title: {icontains: "team sync"}
+    starts_at: {icontains: "14:00"}
+- id: 36
+  utterance: "Show my calendar events"
+  expected_tool: "list_events"
+  expected_args: {}
+- id: 37
+  utterance: "Delete the calendar event Team Sync"
+  expected_tool: "delete_event"
+  expected_args:
+    identifier: {icontains: "team sync"}
+- id: 38
+  utterance: "Remind me to pay electricity bill tomorrow"
+  expected_tool: "add_reminder"
+  expected_args:
+    title: {icontains: "electricity bill"}
+- id: 39
+  utterance: "What reminders do I have?"
+  expected_tool: "list_reminders"
+  expected_args: {}
+- id: 40
+  utterance: "Mark the electricity bill reminder as done"
+  expected_tool: "complete_reminder"
+  expected_args:
+    identifier: {icontains: "electricity"}
+- id: 41
+  utterance: "Start a 5 minute timer labeled Tea"
+  expected_tool: "start_timer"
+  expected_args:
+    duration_seconds: 300
+    label: {icontains: "tea"}
+- id: 42
+  utterance: "What timers are running right now?"
+  expected_tool: "list_timers"
+  expected_args: {}
+- id: 43
+  utterance: "Cancel the Tea timer"
+  expected_tool: "cancel_timer"
+  expected_args:
+    identifier: {icontains: "tea"}
+- id: 44
+  utterance: "Create a note titled Grocery with milk and eggs"
+  expected_tool: "create_note"
+  expected_args:
+    title: {icontains: "grocery"}
+    content: {icontains: "milk"}
+- id: 45
+  utterance: "Read my Grocery note"
+  expected_tool: "read_note"
+  expected_args:
+    title: {icontains: "grocery"}
+- id: 46
+  utterance: "Delete my Grocery note"
+  expected_tool: "delete_note"
+  expected_args:
+    title: {icontains: "grocery"}
+- id: 47
+  utterance: "Search the web for Python 3.13 release date"
+  expected_tool: "web_search"
+  expected_args:
+    query: {icontains: "python 3.13"}
+- id: 48
+  utterance: "Fetch and summarize the page https://example.com"
+  expected_tool: "web_fetch"
+  expected_args:
+    url: {icontains: "example.com"}
+- id: 49
+  utterance: "What is 18 multiplied by 4?"
+  expected_tool: null
+  expected_args: {}
+- id: 50
+  utterance: "In one short sentence, what does DNS stand for?"
+  expected_tool: null
+  expected_args: {}
