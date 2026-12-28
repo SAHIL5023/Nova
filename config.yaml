@@ -1,0 +1,169 @@
+app:
+  name: "Nova"
+  log_level: "INFO"
+  audit_log_path: "%LOCALAPPDATA%\\assistant\\audit.jsonl"
+  sqlite_path: "%LOCALAPPDATA%\\assistant\\assistant.db"
+
+llm:
+  default_backend: "ollama"
+  max_tool_iterations: 8
+  max_identical_calls: 2
+  ollama:
+    base_url: "http://localhost:11434/v1"
+    api_key: "ollama"
+    model: "llama3.2:latest"
+    ttft_timeout_s: 3.0
+    total_timeout_s: 30.0
+    temperature: 0.2
+    think: false
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    model: "google/gemini-2.5-flash"
+    ttft_timeout_s: 8.0
+    total_timeout_s: 45.0
+    temperature: 0.2
+  gemini:
+    api_key_env: "GEMINI_API_KEY"
+    model: "gemini-3.5-flash-lite"
+    ttft_timeout_s: 15.0
+    total_timeout_s: 45.0
+    temperature: 0.2
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  block_size: 1280
+  ring_buffer_seconds: 5.0
+  input_device_name: "Microphone Array"  # change to your headset mic name substring (e.g. "Headset")
+  output_device_name: "Speaker (Realtek(R) Audio)"  # change to your speaker/headset name substring, or null for Windows default
+  input_gain: 1.0               # fixed boost before AGC (1.0 = none)
+  agc: true                     # automatic gain for quiet laptop microphones
+  agc_target_peak: 0.5
+  agc_max_gain: 12.0
+  agc_noise_gate: 0.003
+
+wakeword:
+  engine: "auto"                # auto | openwakeword | whisper
+  enabled: true                 # set false (or run --no-wake) for continuous listening
+  phrase: "hey nova"
+  model_path: null
+  threshold: 0.5                # openWakeWord score threshold
+  cooldown_s: 2.0
+  energy_threshold: 0.008       # Whisper wake detector speech gate (normalized RMS)
+  min_speech_s: 0.25
+  trailing_silence_ms: 350
+  max_segment_s: 3.0
+  debug: true                   # true prints what the wake detector heard
+
+vad:
+  engine: "silero_onnx"
+  model_path: "models/silero_vad.onnx"
+  threshold: 0.5
+  silence_endpoint_ms: 600
+  pre_roll_ms: 300
+  max_utterance_s: 15.0
+  no_speech_timeout_s: 5.0     # stop listening if no speech follows the wake word
+  energy_threshold: 300        # int16 RMS fallback (0-32767)
+  debug: false                 # true prints per-frame mic/VAD diagnostics
+
+stt:
+  engine: "faster_whisper"
+  model: "base.en"
+  device: "auto"
+  cpu_compute_type: "int8"
+  cuda_compute_type: "float16"
+  beam_size: 1
+
+tts:
+  engine: "piper"
+  barge_in: true
+  piper:
+    binary_path: "models/piper/piper.exe"
+    model_path: "models/piper/en_US-lessac-medium.onnx"
+    speaker_id: 0
+  kokoro:
+    model_path: "models/kokoro/kokoro-v1.0.onnx"
+    voices_path: "models/kokoro/voices-v1.0.bin"
+    voice: "af_bella"
+
+paths:
+  allowed_roots:
+    - "%USERPROFILE%\\Documents"
+    - "%USERPROFILE%\\Downloads"
+    - "%USERPROFILE%\\Desktop"
+  ripgrep_bin: "rg"
+  max_search_results: 50
+  max_read_chars: 12000
+
+shell:
+  powershell_exe: "powershell.exe"
+  timeout_s: 10.0
+  allowlist:
+    list_processes:
+      tier: "READ"
+      script: "Get-Process | Sort-Object CPU -Descending | Select-Object -First 15 Name,Id,CPU | ConvertTo-Json -Compress"
+      args: {}
+    list_services:
+      tier: "READ"
+      script: "param([string]$Name) Get-Service -Name $Name | Select-Object Name,Status,StartType | ConvertTo-Json -Compress"
+      args:
+        Name: "^[A-Za-z0-9_.*-]{1,64}$"
+    disk_usage:
+      tier: "READ"
+      script: "Get-PSDrive -PSProvider FileSystem | Select-Object Name,Used,Free | ConvertTo-Json -Compress"
+      args: {}
+    network_adapters:
+      tier: "READ"
+      script: "Get-NetAdapter | Select-Object Name,Status,LinkSpeed | ConvertTo-Json -Compress"
+      args: {}
+    flush_dns:
+      tier: "DESTRUCTIVE"
+      script: "Clear-DnsClientCache; Write-Output 'DNS cache cleared'"
+      args: {}
+    restart_service:
+      tier: "DESTRUCTIVE"
+      script: "param([string]$Name) Restart-Service -Name $Name -Confirm:$false; Write-Output ('Restarted ' + $Name)"
+      args:
+        Name: "^[A-Za-z0-9_.-]{1,64}$"
+
+web:
+  provider: "duckduckgo"
+  timeout_s: 8.0
+  max_fetch_chars: 8000
+
+coding:
+  enabled: true
+  workspace_roots:
+    - "%USERPROFILE%\\Desktop"
+    - "%USERPROFILE%\\Documents"
+    - "%USERPROFILE%\\source"
+    - "%USERPROFILE%\\projects"
+  command_timeout_s: 60.0
+  max_edit_bytes: 512000
+
+email:
+  enabled: true
+  imap_host: "imap.gmail.com"
+  imap_port: 993
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 465
+  use_ssl: true
+
+browser:
+  enabled: true
+  channel: "chrome"
+  headless: false
+  user_data_dir: "%LOCALAPPDATA%\\assistant\\browser_profile"
+  timeout_s: 15.0
+
+mcp:
+  enabled: true
+  servers: {}
+
+safety:
+  confirmation_timeout_s: 15.0
+  kill_switch_hotkey: "<ctrl>+<alt>+<shift>+k"
+  kill_switch_backend: "pynput"
+  stop_words:
+    - "stop"

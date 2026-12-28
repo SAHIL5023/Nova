@@ -1,0 +1,11 @@
+[project]
+name = "nova-assistant"
+version = "0.2.0"
+description = "Local voice-driven personal assistant for Windows 11"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
